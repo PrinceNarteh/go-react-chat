@@ -4,11 +4,12 @@ package config
 import "time"
 
 type Config struct {
-	App   appConfig
-	DB    dbConfig
-	JWT   jwtConfig
-	Redis redisConfig
-	WS    wsConfig
+	App     appConfig
+	DB      dbConfig
+	JWT     jwtConfig
+	Limiter limiterConfig
+	Redis   redisConfig
+	WS      wsConfig
 }
 
 type appConfig struct {
@@ -29,6 +30,11 @@ type jwtConfig struct {
 	AccressExpiration time.Duration
 	RefreshSecret     string
 	RefreshExpiration time.Duration
+}
+
+type limiterConfig struct {
+	RateLimit       int
+	RateLimitWindow time.Duration
 }
 
 type redisConfig struct {

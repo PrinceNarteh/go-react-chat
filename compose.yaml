@@ -1,0 +1,20 @@
+version: '3'
+services:
+  api:
+    build:
+      context: ./api/
+      dockerfile: ./api/Dockerfile
+    container_name: chat-api
+    ports:
+      - "4000:4000"
+    volumes:
+      - host_volume:container_volume
+    environment:
+      - env_var=env_value
+
+  db:
+    image: mongodb
+    restart: unless-stopped
+    container_name: chat-db
+    ports:
+      - "27017:27017"

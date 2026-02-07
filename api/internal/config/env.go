@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"strconv"
@@ -16,9 +17,9 @@ func initConfig() *Config {
 		log.Println("No .env file found, using environment variables")
 	}
 
-	return &Config{
+	config := &Config{
 		App: appConfig{
-			Port:         getEnv("APP_PORT", "4000"),
+			Port:         fmt.Sprintf(":%s", getEnv("APP_PORT", "4000")),
 			Env:          getEnv("APP_ENV", "development"),
 			Version:      getEnv("APP_VERSION", "0.0.0"),
 			ReadTimeout:  getEnvAsDuration("APP_READ_TIMEOUT", 10*time.Second),
@@ -34,6 +35,10 @@ func initConfig() *Config {
 			RefreshSecret:     getEnv("JWT_REFRESH_SECRET", "jwt_access_scret"),
 			RefreshExpiration: getEnvAsDuration("JWT_REFRESH_EXPIRATION", 5*time.Minute),
 		},
+		Limiter: limiterConfig{
+			RateLimit:       getEnvAsInt("LIMITER_RATE_LIMIT", 10),
+			RateLimitWindow: getEnvAsDuration("LIMITER_RATE_LIMIT_WINDOW", time.Minute),
+		},
 		Redis: redisConfig{
 			URL: getEnv("REDIS_URL", "redis://localhost:6379"),
 		},
@@ -41,6 +46,9 @@ func initConfig() *Config {
 			Port: getEnv("WS_PORT", "8081"),
 		},
 	}
+
+	fmt.Println(config)
+	return config
 }
 
 func getEnv(key, defaultValue string) string {
