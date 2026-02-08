@@ -16,7 +16,7 @@ RUN go mod download
 # Copy the entire project (source code) to the working directory
 COPY . .
 
-# 
+# Build the Go application with optimizations for a smaller binary size
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -a -installsuffix cgo -o api .
 
 # Final stage

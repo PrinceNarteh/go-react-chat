@@ -1,6 +1,10 @@
 package models
 
-import "go.mongodb.org/mongo-driver/bson/primitive"
+import (
+	"time"
+
+	"go.mongodb.org/mongo-driver/bson/primitive"
+)
 
 type ChatType string
 
@@ -21,4 +25,12 @@ type Chat struct {
 	CreatedBy    primitive.ObjectID   `bson:"createdBy" json:"createdBy"`
 	IsActive     bool                 `bson:"isActive" json:"isActive"`
 	LastMessage  *Message             `bson:"lastMessage,omitempty" json:"lastMessage"`
+}
+
+type ChatMember struct {
+	UserID     primitive.ObjectID `bson:"userId" json:"userId"`
+	Role       string             `bson:"role" json:"role"`
+	Muted      bool               `bson:"muted" json:"muted"`
+	MutedUntil time.Time          `bson:"mutedUntil" json:"mutedUntil"`
+	JoinedAt   time.Time          `bson:"joinedAt,omitempty" json:"joinedAt"`
 }
