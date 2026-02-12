@@ -36,3 +36,8 @@ type Message struct {
 	Reactions map[string][]primitive.ObjectID `bson:"reactions" json:"reactions"`
 	ParentID  *primitive.ObjectID             `bson:"parentId" json:"parentId"`
 }
+
+type BroadcastMessage struct {
+	ChatID  primitive.ObjectID
+	Message []byte
+}
